@@ -1,0 +1,381 @@
+/* ── CSS Variables (Themes) ───────────────────────── */
+:root {
+  --bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --card: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f0eeff;
+  --muted: #a09dc5;
+  --accent: #a78bfa;
+  --green: #34d399;
+  --pink: #f472b6;
+  --danger: #f87171;
+  --gold: #fbbf24;
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+  --bg: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
+  --card: rgba(255, 255, 255, 0.75);
+  --border: rgba(100, 80, 200, 0.15);
+  --text: #1e1b4b;
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --green: #059669;
+  --pink: #db2777;
+  --danger: #dc2626;
+  --gold: #d97706;
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --shadow: 0 8px 32px rgba(109, 40, 217, 0.1);
+}
+
+/* ── Base ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── Theme Button ─────────────────────────────────── */
+#themeToggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s, border-color 0.2s;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#themeToggle:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+
+/* ── App Container ────────────────────────────────── */
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* ── Header ───────────────────────────────────────── */
+.header {
+  padding: 2.5rem 0 1.5rem;
+}
+.header-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+/* ── Counters ─────────────────────────────────────── */
+.counters {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.badge-counter {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.badge-counter i { color: var(--accent); }
+.badge-counter span { color: var(--accent); font-weight: 700; }
+.badge-counter.green i,
+.badge-counter.green span { color: var(--green); }
+.badge-counter.pink i,
+.badge-counter.pink span { color: var(--pink); }
+
+/* ── Add Task Card ────────────────────────────────── */
+.card-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+.add-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.add-row input[type="text"] {
+  flex: 1 1 180px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.add-row input[type="text"]::placeholder { color: var(--muted); }
+.add-row input[type="text"]:focus { border-color: var(--accent); }
+
+.add-row input[type="date"] {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 140px;
+  transition: border-color 0.2s;
+}
+.add-row input[type="date"]:focus { border-color: var(--accent); }
+
+#addBtn {
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  border: none;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.6rem 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+#addBtn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ── Toolbar ──────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.search-box {
+  position: relative;
+  flex: 1 1 150px;
+}
+.search-box i {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.search-box input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem 0.55rem 2.1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-box input:focus { border-color: var(--accent); }
+
+.filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(167, 139, 250, 0.1);
+}
+
+#clearDoneBtn {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+#clearDoneBtn:hover { background: rgba(248, 113, 113, 0.2); }
+
+/* ── Task Item ────────────────────────────────────── */
+.task-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 0.7rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: slideIn 0.3s ease;
+}
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+.task-item.starred { border-color: rgba(251, 191, 36, 0.4); }
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Star Button */
+.star-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s, transform 0.2s;
+  line-height: 1;
+}
+.star-btn:hover { transform: scale(1.25); }
+.star-btn.starred { color: var(--gold); }
+
+/* Task Info */
+.task-info { flex: 1; min-width: 0; }
+.task-text {
+  font-size: 0.92rem;
+  color: var(--text);
+  word-break: break-word;
+  transition: color 0.3s;
+}
+.task-due {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.task-due.overdue { color: var(--danger); }
+
+/* Edit Input (inline) */
+.edit-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+/* Action Buttons */
+.action-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 8px;
+  transition: color 0.2s, transform 0.2s, background 0.2s;
+  line-height: 1;
+}
+.action-btn:hover { transform: scale(1.2); }
+.btn-status { color: var(--muted); }
+.btn-status.done { color: var(--pink); }
+.btn-edit { color: var(--muted); }
+.btn-edit:hover { color: var(--accent); }
+.btn-delete { color: var(--muted); }
+.btn-delete:hover { color: var(--danger); }
+
+/* ── Empty State ──────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-state i {
+  font-size: 3rem;
+  opacity: 0.35;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.empty-state p { font-size: 0.9rem; }
+
+/* ── Animations ───────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(30px); }
+}
+.removing { animation: fadeOut 0.25s ease forwards; }
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 500px) {
+  .add-row { flex-direction: column; }
+  .add-row input,
+  #addBtn { width: 100%; }
+  .header h1 { font-size: 1.7rem; }
+}
